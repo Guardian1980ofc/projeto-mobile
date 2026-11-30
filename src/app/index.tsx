@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 
+// Tela de entrada: encaminha a pessoa para login ou criação de conta.
 export default function WelcomeScreen() {
   const router = useRouter();
 
@@ -19,6 +20,7 @@ export default function WelcomeScreen() {
         <Text style={styles.logo}>EDUCA+</Text>
 
         <View style={styles.buttons}>
+          {/* A rota /login é resolvida pelo arquivo login.tsx. */}
           <Pressable
             style={styles.primaryButton}
             onPress={() => router.push('/login')}
@@ -26,6 +28,7 @@ export default function WelcomeScreen() {
             <Text style={styles.primaryButtonText}>ENTRAR</Text>
           </Pressable>
 
+          {/* A rota /register é resolvida pelo arquivo register.tsx. */}
           <Pressable
             style={styles.secondaryButton}
             onPress={() => router.push('/register')}

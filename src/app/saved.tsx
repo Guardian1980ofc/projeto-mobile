@@ -4,10 +4,12 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CourseCard } from '../components/CourseCard';
 import { courses } from '../constants/courses';
 
+// Exibe os cursos marcados nesta tela e permite removê-los da seleção local.
 export default function SavedScreen() {
   const router = useRouter();
   // o estado guarda a seleção e permite remover itens da lista
   const [savedIds, setSavedIds] = useState<string[]>(['programacao', 'design']);
+  // Converte a lista de ids salvos nos objetos usados pelos cartões de curso.
   const savedCourses = courses.filter((course) => savedIds.includes(course.id));
 
   return (
@@ -17,6 +19,7 @@ export default function SavedScreen() {
         <Text style={styles.brand}>Educa<Text style={styles.accent}>+</Text></Text>
         <Text style={styles.title}>cursos salvos</Text>
         <Text style={styles.subtitle}>guarde aqui os cursos que quer conhecer melhor.</Text>
+        {/* Mostra os cartões ou uma mensagem quando a seleção está vazia. */}
         {savedCourses.length ? savedCourses.map((course) => (
           <CourseCard key={course.id} course={course} onPress={() => router.push({ pathname: '/course-detail', params: { id: course.id } })} actionLabel="remover dos salvos" onActionPress={() => setSavedIds((ids) => ids.filter((id) => id !== course.id))} />
         )) : <Text style={styles.empty}>nenhum curso salvo. explore os cursos para escolher um.</Text>}

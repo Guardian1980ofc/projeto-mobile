@@ -21,20 +21,24 @@ import { SocialLinks } from '../components/SocialLinks';
 const isValidEmail = (email: string) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
 
+// Exige pelo menos oito caracteres, uma letra e um número.
 const isValidPassword = (password: string) =>
   /^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(password);
 
+// Tela de autenticação: valida os dados e encaminha para a área principal.
 export default function LoginScreen() {
   const router = useRouter();
   const { width } = useWindowDimensions();
 
   const compact = width < 380;
 
+  // Estados controlados pelos campos e opções do formulário.
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [professor, setProfessor] = useState(false);
 
+  // Interrompe o envio no primeiro campo inválido e mostra a orientação adequada.
   const handleLogin = () => {
     if (!isValidEmail(email)) {
       Alert.alert('E-mail inválido', 'Digite um e-mail válido.');
@@ -49,6 +53,7 @@ export default function LoginScreen() {
       return;
     }
 
+    // Substitui a tela de login e envia o tipo de conta escolhido para /home.
     router.replace({
       pathname: '/home',
       params: { role: professor ? 'professor' : 'student' },
@@ -172,6 +177,7 @@ export default function LoginScreen() {
                   </Pressable>
                 </View>
 
+                {/* Atalhos para abrir os perfis externos da instituição. */}
                 <SocialLinks />
               </View>
             </View>

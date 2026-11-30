@@ -10,6 +10,7 @@ import {
 
 import { Ionicons } from '@expo/vector-icons';
 
+// Metadados usados para renderizar os botões e montar os links das lojas.
 const socialApps = [
   {
     name: 'WhatsApp',
@@ -45,6 +46,7 @@ const socialApps = [
   },
 ];
 
+// Tenta abrir o aplicativo instalado; se falhar, abre sua página na loja.
 async function openSocialApp(app: typeof socialApps[number]) {
   const storeUrl =
     Platform.OS === 'ios'
@@ -75,6 +77,7 @@ export function SocialLinks() {
       <Text style={styles.title}>Nossas Redes Sociais</Text>
 
       <View style={styles.icons}>
+        {/* Gera um botão acessível para cada rede social configurada acima. */}
         {socialApps.map((app) => (
           <Pressable
             key={app.name}

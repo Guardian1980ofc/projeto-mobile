@@ -7,6 +7,7 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+// Paletas de cores reutilizáveis para temas claro e escuro.
 export const Colors = {
   light: {
     text: '#000000',
@@ -26,6 +27,7 @@ export const Colors = {
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
+// Nomes de fontes equivalentes por plataforma, com valores padrão para Android.
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */
@@ -51,6 +53,7 @@ export const Fonts = Platform.select({
   },
 });
 
+// Escala curta de espaçamentos para manter medidas consistentes na interface.
 export const Spacing = {
   half: 2,
   one: 4,
@@ -62,4 +65,5 @@ export const Spacing = {
 } as const;
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
+// Largura máxima usada para limitar conteúdo em telas grandes.
 export const MaxContentWidth = 800;

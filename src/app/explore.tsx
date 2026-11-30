@@ -6,11 +6,13 @@ import { courses } from '../constants/courses';
 
 const categories = ['Todos', 'Tecnologia', 'Design', 'Idiomas', 'Negócios'];
 
+// Permite pesquisar cursos e filtrar a lista por área.
 export default function ExploreScreen() {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   // a busca e a categoria escolhida atualizam a lista visível
+  // Memoriza os resultados para recalcular apenas quando busca ou categoria mudarem.
   const filteredCourses = useMemo(() => courses.filter((course) => {
     const matchesCategory = selectedCategory === 'Todos' || course.area === selectedCategory;
     const searchText = `${course.title} ${course.area} ${course.detail}`.toLocaleLowerCase();
@@ -23,6 +25,7 @@ export default function ExploreScreen() {
         <Text style={styles.brand}>Educa<Text style={styles.brandAccent}>+</Text></Text>
         <Text style={styles.title}>Explore cursos</Text>
         <Text style={styles.subtitle}>Encontre um assunto novo para aprender.</Text>
+        {/* Campo controlado: cada alteração atualiza o texto usado no filtro. */}
         <TextInput style={styles.search} placeholder="Buscar cursos ou áreas" placeholderTextColor="#9CA3AF" value={query} onChangeText={setQuery} autoCapitalize="none" returnKeyType="search" accessibilityLabel="Buscar cursos ou áreas" />
         <Text style={styles.sectionTitle}>Categorias</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categoryList}>
@@ -37,6 +40,7 @@ export default function ExploreScreen() {
           <View style={styles.emptyState}><Text style={styles.emptyTitle}>Nenhum curso encontrado</Text><Text style={styles.emptyText}>Tente outra busca ou escolha uma categoria diferente.</Text></View>
         )}
       </ScrollView>
+      {/* Navegação inferior entre as áreas principais do app. */}
       <View style={styles.navBar}><Text style={styles.navItem} onPress={() => router.replace('/home')}>Início</Text><Text style={styles.navActive} onPress={() => router.replace('/explore')}>Explorar</Text><Text style={styles.navItem} onPress={() => router.push('/saved')}>Salvos</Text></View>
     </View>
   );

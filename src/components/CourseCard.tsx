@@ -4,13 +4,15 @@ import type { Course } from '../constants/courses';
 
 type CourseCardProps = { course: Course; onPress: () => void; actionLabel?: string; onActionPress?: () => void };
 
-// cartão reutilizado nas telas de início, busca e salvos
+// Cartão reutilizado nas telas de início, busca e salvos.
+// onActionPress permite uma ação secundária, como remover um curso salvo.
 export function CourseCard({ course, onPress, actionLabel = 'ver curso →', onActionPress }: CourseCardProps) {
   return (
     <View style={styles.card}>
       <View style={styles.top}><Text style={styles.area}>{course.area}</Text><Text style={styles.duration}>{course.duration}</Text></View>
       <Pressable onPress={onPress}><Text style={styles.title}>{course.title}</Text></Pressable>
       <Text style={styles.detail}>{course.detail}</Text>
+      {/* A ação secundária usa onPress como alternativa quando não foi definida. */}
       <View style={styles.bottom}><Text style={styles.level}>{course.level}</Text><Pressable onPress={onActionPress ?? onPress}><Text style={styles.action}>{actionLabel}</Text></Pressable></View>
     </View>
   );

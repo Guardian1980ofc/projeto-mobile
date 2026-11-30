@@ -15,10 +15,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Input } from '../components/Input';
 
+// Recebe o e-mail e valida o formato antes de exibir a confirmação do pedido.
 export default function ForgotPasswordScreen() {
   const router = useRouter();
   const [email, setEmail] = useState('');
 
+  // A recuperação ainda é apenas uma confirmação visual, sem envio ao servidor.
   const handleRecovery = () => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
       Alert.alert('E-mail inválido', 'Digite um e-mail válido.');

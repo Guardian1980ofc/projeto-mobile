@@ -55,11 +55,14 @@ export default function RootLayout() {
 }
 `;
 
+// Pergunta no terminal e executa o fluxo de redefinição conforme a resposta.
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout,
 });
 
+// Guarda o projeto atual em /example ou remove os diretórios de exemplo,
+// depois cria arquivos mínimos para iniciar um projeto Expo Router limpo.
 const moveDirectories = async (userInput) => {
   try {
     if (userInput === "y") {

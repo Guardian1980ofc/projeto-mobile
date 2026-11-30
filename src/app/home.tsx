@@ -5,6 +5,7 @@ import { Button } from '../components/Button';
 import { CourseCard } from '../components/CourseCard';
 import { courses } from '../constants/courses';
 
+// Apresenta uma seleção de cursos e atalhos para explorar ou salvar cursos.
 export default function HomeScreen() {
   const router = useRouter();
   return (
@@ -14,9 +15,11 @@ export default function HomeScreen() {
         <View style={styles.banner}><Text style={styles.bannerEyebrow}>SEU PRÓXIMO PASSO</Text><Text style={styles.bannerTitle}>Conhecimento que abre caminhos.</Text><Text style={styles.bannerText}>Explore cursos gratuitos e aprenda no seu ritmo.</Text><Button title="Explorar cursos" onPress={() => router.push('/explore')} style={styles.bannerButton} /></View>
         <View style={styles.sectionHeading}><Text style={styles.sectionTitle}>Cursos em destaque</Text><Text style={styles.link} onPress={() => router.push('/explore')}>Ver todos</Text></View>
         {/* o cartão reutilizado mantém a lista com o mesmo visual */}
+        {/* Mostra três recomendações; cada cartão abre os detalhes do curso. */}
         {courses.slice(0, 3).map((course) => <CourseCard key={course.id} course={course} onPress={() => router.push({ pathname: '/course-detail', params: { id: course.id } })} />)}
         <Button title="Sair da conta" variant="secondary" onPress={() => router.replace('/')} style={styles.logout} />
       </ScrollView>
+      {/* Mantém acessíveis as telas inicial, explorar e salvos. */}
       <View style={styles.navBar}><Text style={styles.navActive} onPress={() => router.replace('/home')}>Início</Text><Text style={styles.navItem} onPress={() => router.push('/explore')}>Explorar</Text><Text style={styles.navItem} onPress={() => router.push('/saved')}>Salvos</Text></View>
     </View>
   );

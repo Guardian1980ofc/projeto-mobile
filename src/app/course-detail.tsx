@@ -4,9 +4,11 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Button } from '../components/Button';
 import { courses } from '../constants/courses';
 
+// Lê o identificador enviado pela tela anterior e busca o curso correspondente.
 export default function CourseDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
+  // Usa o primeiro curso como alternativa se a rota receber um id desconhecido.
   const course = courses.find((item) => item.id === id) ?? courses[0];
 
   // esta tela mostra informações curtas para ajudar a conhecer o curso
@@ -23,6 +25,7 @@ export default function CourseDetailScreen() {
         <Text style={styles.sectionTitle}>o que você vai aprender</Text>
         <Text style={styles.detail}>• conceitos básicos do assunto{'\n'}• atividades simples para praticar{'\n'}• como continuar aprendendo no seu ritmo</Text>
       </View>
+      {/* Os botões levam às listas relacionadas ao curso. */}
       <Button title="ver cursos salvos" variant="secondary" onPress={() => router.push('/saved')} />
       <Button title="voltar para explorar" onPress={() => router.push('/explore')} />
     </ScrollView>

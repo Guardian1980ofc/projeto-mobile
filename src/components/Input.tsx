@@ -2,9 +2,11 @@ import React from 'react';
 import { View, TextInput, Text, StyleSheet, TextInputProps } from 'react-native';
 
 interface InputProps extends TextInputProps {
+  // Rótulo mostrado acima do campo; as demais props são repassadas ao TextInput.
   label: string;
 }
 
+// Campo de texto comum para reutilizar rótulo e estilos nos formulários.
 export function Input({ label, ...rest }: InputProps) {
   return (
     <View style={styles.container}>

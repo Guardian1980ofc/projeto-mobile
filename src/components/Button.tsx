@@ -2,13 +2,17 @@ import React from 'react';
 import { TouchableOpacity, Text, StyleSheet, TouchableOpacityProps } from 'react-native';
 
 interface ButtonProps extends TouchableOpacityProps {
+  // Texto visível dentro do botão.
   title: string;
+  // Define o estilo visual; primary é usado quando a variante não é informada.
   variant?: 'primary' | 'secondary';
 }
 
+// Componente compartilhado para manter aparência e comportamento consistentes.
 export function Button({ title, variant = 'primary', style, ...rest }: ButtonProps) {
   const isPrimary = variant === 'primary';
 
+  // Repassa as propriedades restantes, como onPress, accessibilityRole e disabled.
   return (
     <TouchableOpacity
       style={[

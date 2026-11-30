@@ -24,6 +24,7 @@ const isValidEmail = (email: string) =>
 const isValidPassword = (password: string) =>
   /^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(password);
 
+// Aplica a máscara brasileira ao telefone e limita o campo a 11 dígitos.
 function formatPhone(value: string) {
   const digits = value.replace(/\D/g, '').slice(0, 11);
 
@@ -41,12 +42,14 @@ function formatPhone(value: string) {
   return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
 }
 
+// Formulário de cadastro com validação local antes de abrir a área principal.
 export default function RegisterScreen() {
   const router = useRouter();
   const { width } = useWindowDimensions();
 
   const compact = width < 380;
 
+  // Cada estado acompanha o valor exibido no respectivo campo ou controle.
   const [nome, setNome] = useState('');
   const [telefone, setTelefone] = useState('');
   const [email, setEmail] = useState('');
@@ -54,6 +57,7 @@ export default function RegisterScreen() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [professor, setProfessor] = useState(false);
 
+  // Verifica os campos em sequência e informa o primeiro dado que precisa de correção.
   const handleRegister = () => {
     if (!nome.trim()) {
       Alert.alert('Nome obrigatório', 'Digite seu nome.');
@@ -83,6 +87,7 @@ export default function RegisterScreen() {
       return;
     }
 
+    // Passa o perfil selecionado para a rota /home.
     router.replace({
       pathname: '/home',
       params: { role: professor ? 'professor' : 'student' },
@@ -219,6 +224,7 @@ export default function RegisterScreen() {
                   </Pressable>
                 </View>
 
+                {/* Atalhos para abrir os perfis externos da instituição. */}
                 <SocialLinks />
               </View>
             </View>
