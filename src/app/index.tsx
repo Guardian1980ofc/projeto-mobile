@@ -1,79 +1,41 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+﻿
 import { useRouter } from 'expo-router';
-import { Input } from '../components/Input';
-import { Button } from '../components/Button';
+import { StatusBar } from 'expo-status-bar';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
-export default function RegisterScreen() {
-  // este formulário reúne os dados básicos para criar uma conta
+export default function WelcomeScreen() {
   const router = useRouter();
-
-  const [isClient, setIsClient] = useState(false);
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  const [nome, setNome] = useState('');
-  const [email, setEmail] = useState('');
-  const [senha, setSenha] = useState('');
-  const [cursoInteresse, setCursoInteresse] = useState('');
-
-  const handleRegister = () => {
-    if (!nome || !email || !senha) {
-      alert('Por favor, preencha os campos obrigatórios!');
-      return;
-    }
-
-    router.push('/home' as any);
-  };
-
-  if (!isClient) {
-    return null;
-  }
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Educa+</Text>
-      <Text style={styles.subtitle}>Crie sua conta para começar a aprender</Text>
+      <StatusBar style="dark" />
 
-      <Input
-        label="Nome Completo"
-        placeholder="Digite seu nome"
-        value={nome}
-        onChangeText={setNome}
-      />
+      <View style={styles.content}>
+        <Text style={styles.logo}>EDUCA+</Text>
 
-      <Input
-        label="E-mail"
-        placeholder="Digite seu e-mail"
-        keyboardType="email-address"
-        autoCapitalize="none"
-        value={email}
-        onChangeText={setEmail}
-      />
+        <View style={styles.buttons}>
+          <Pressable
+            style={styles.primaryButton}
+            onPress={() => router.push('/login')}
+          >
+            <Text style={styles.primaryButtonText}>ENTRAR</Text>
+          </Pressable>
 
-      <Input
-        label="Senha"
-        placeholder="Digite sua senha"
-        secureTextEntry
-        value={senha}
-        onChangeText={setSenha}
-      />
-
-      <Input
-        label="Área de Interesse (Ex: TI, Design)"
-        placeholder="Qual curso você procura?"
-        value={cursoInteresse}
-        onChangeText={setCursoInteresse}
-      />
-
-      <Button title="Cadastrar" onPress={handleRegister} />
-
-      <Button
-        title="Já tenho uma conta (Entrar)"
-        variant="secondary"
-        onPress={() => router.push('/login' as any)}
-      />
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={() => router.push('/register')}
+          >
+            <Text style={styles.secondaryButtonText}>
+              CRIAR CONTA
+            </Text>
+          </Pressable>
+        </View>
+      </View>
     </View>
   );
 }
@@ -82,20 +44,59 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-    padding: 24,
     justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: 32,
   },
-  title: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: '#2563EB',
-    marginBottom: 4,
+
+  content: {
+    width: '100%',
+    maxWidth: 380,
+    alignItems: 'center',
   },
-  subtitle: {
-    fontSize: 14,
-    color: '#6B7280',
-    marginBottom: 24,
-    textAlign: 'center',
+
+  logo: {
+    color: '#03123D',
+    fontSize: 42,
+    fontWeight: '900',
+    letterSpacing: -2.5,
+    marginBottom: 48,
+  },
+
+  buttons: {
+    width: '100%',
+    gap: 14,
+  },
+
+  primaryButton: {
+    height: 52,
+    width: '100%',
+    backgroundColor: '#03123D',
+    borderRadius: 30,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  primaryButtonText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '500',
+  },
+
+  secondaryButton: {
+    height: 52,
+    width: '100%',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.8,
+    borderColor: '#03123D',
+    borderRadius: 30,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  secondaryButtonText: {
+    color: '#03123D',
+    fontSize: 18,
+    fontWeight: '500',
   },
 });
